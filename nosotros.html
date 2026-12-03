@@ -85,11 +85,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .founder-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--primary)); }
     .founder-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,0.4), 0 0 0 1px var(--border-gold); }
     .founder-avatar {
-      width: 80px; height: 80px; border-radius: 50%;
+      width: 96px; height: 96px; border-radius: 50%;
       background: linear-gradient(135deg, var(--gold), var(--primary));
       display: flex; align-items: center; justify-content: center;
       font-size: 32px; margin-bottom: 24px;
       border: 3px solid var(--border-gold);
+      overflow: hidden;
+    }
+    .founder-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      border-radius: 50%;
     }
     .founder-title {
       font-size: 12px; font-weight: 700;
@@ -276,7 +282,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="founders-grid">
         <div class="founder-card reveal">
-          <div class="founder-avatar">⚖️</div>
+          <div class="founder-avatar">
+            <img src="assets/Milton268.png" alt="CPCC. Jorge Milton Vergara Alcca" />
+          </div>
           <div class="founder-title">Socio fundador · Auditoría &amp; IA</div>
           <h3>CPCC. Jorge Milton Vergara Alcca</h3>
           <div class="founder-credential">Máster en Auditoría — Universidad Internacional de La Rioja (UNIR)</div>
@@ -544,19 +552,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }, { threshold: 0.5 });
     document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
   </script>
-<script>
-  /* Eventos para GTM / Analytics */
-  window.dataLayer = window.dataLayer || [];
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (href.indexOf('wa.me') > -1) {
-      gtag('event', 'click_whatsapp', { link_url: href, link_text: (a.textContent || '').trim().slice(0, 60) });
-    } else if (a.hasAttribute('download')) {
-      gtag('event', 'descarga_archivo', { file_url: href });
-    }
-  });
-</script>
+  <script>
+    /* Eventos para GTM / Analytics */
+    window.dataLayer = window.dataLayer || [];
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('wa.me') > -1) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'whatsapp_click', { event_category: 'engagement', event_label: href });
+        }
+        window.dataLayer.push({ event: 'whatsapp_click', link_url: href });
+      }
+    });
+  </script>
 </body>
 </html>
