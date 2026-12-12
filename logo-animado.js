@@ -30,7 +30,23 @@ class LogoAnimado extends HTMLElement {
     this.full = new Image(); this.full.src = FULL; this.full.alt = ''; this.full.className = 'full';
     this.sheen = document.createElement('div'); this.sheen.className = 'sheen';
     this.stage.append(this.full, this.sheen);
-    this.addEventListener('click', () => this.play());
+    // sonido: solo al hacer clic (o Enter) en el logo; un segundo clic lo detiene
+    const audio = new Audio(this.getAttribute('sonido') || 'sonido-andino.mp3');
+    audio.preload = 'auto';
+    this.tabIndex = 0;
+    this.title = 'Haz clic para escuchar';
+    this.setAttribute('role', 'button');
+    this.setAttribute('aria-label', 'Milton & Asociados: reproducir o detener la presentación con sonido');
+    const alternar = () => {
+      if (!audio.paused) { audio.pause(); return; }
+      audio.currentTime = 0;
+      audio.play().then(() => this.play(), () => this.play());
+    };
+    this.addEventListener('click', alternar);
+    this.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); }
+    });
+    this.audio = audio;
     const ready = Promise.all([...root.querySelectorAll('img')].map(i => i.decode().catch(()=>{})));
     ready.then(() => new IntersectionObserver((e, o) => {
       if (e[0].isIntersecting) { o.disconnect(); this.play(); }
