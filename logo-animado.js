@@ -31,7 +31,7 @@ class LogoAnimado extends HTMLElement {
     this.sheen = document.createElement('div'); this.sheen.className = 'sheen';
     this.stage.append(this.full, this.sheen);
     // sonido: solo al hacer clic (o Enter) en el logo; un segundo clic lo detiene
-    const audio = new Audio(this.getAttribute('sonido') || 'sonido-andino.mp3');
+    const audio = new Audio(this.getAttribute('sonido') || 'sonido-cine.mp3');
     audio.preload = 'auto';
     this.tabIndex = 0;
     this.title = 'Haz clic para escuchar';
